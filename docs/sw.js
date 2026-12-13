@@ -1,6 +1,6 @@
 // Vigía: guarda la app en el móvil para que abra rápido y sin cobertura.
 // La página y los datos se piden primero a la red (para ver lo de hoy) y, si no hay, se usa la copia guardada.
-const CACHE = 'vigia-v1';
+const CACHE = 'vigia-v2';
 const BASE = ['./', 'index.html', 'datos.json', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'apple-touch-icon.png', 'favicon.png'];
 
 self.addEventListener('install', e => {

@@ -1,1 +1,1 @@
-# Vigía solo usa la biblioteca estándar de Python 3: no hace falta instalar nada.
+pypdf>=4

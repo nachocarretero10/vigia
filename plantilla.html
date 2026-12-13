@@ -18,27 +18,28 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);padding-bottom:env(safe-area-inset-bottom)}
+  [hidden]{display:none!important}
   .app{max-width:720px;margin:0 auto}
-  /* barra superior */
   .barra{position:sticky;top:0;z-index:10;background:rgba(15,23,36,.96);backdrop-filter:blur(8px);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--linea)}
   .marca{display:flex;align-items:center;gap:10px}
   .marca img{width:34px;height:34px;border-radius:8px}
-  .marca h1{margin:0;font-size:18px;line-height:1.1}
+  .marca h1{margin:0;font-size:18px;line-height:1.15}
   .marca small{display:block;color:var(--tenue);font-size:12px;font-weight:400}
   .buscar{margin-top:10px;display:flex;gap:8px}
   .buscar input{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--panel);color:var(--texto);padding:0 14px;font:inherit;font-size:16px}
   .btnfiltros{height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--panel);color:var(--texto);padding:0 14px;font:inherit;font-size:15px;white-space:nowrap}
-  .btnfiltros b{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--acento);color:#1a1300;font-size:12px;margin-left:4px}
-  [hidden]{display:none!important}
+  .btnfiltros b{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--acento);color:#1a1300;font-size:12px;margin-left:4px;text-align:center}
   .vistas{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 2px;scrollbar-width:none}
   .vistas::-webkit-scrollbar{display:none}
   .chip{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--linea);background:var(--panel);color:var(--texto);font:inherit;font-size:14px;cursor:pointer}
   .chip[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#1a1300;font-weight:600}
-  /* resumen */
+  .alertas{padding:10px 14px 0}
+  .alerta{background:#3d1f1f;border:1px solid #8a3a3a;color:#ffd0d0;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+  .alerta b{color:#fff}
+  .alerta.leve{background:#3a3112;border-color:#7a6420;color:#ffe7a8}
   .resumen{padding:10px 14px 0;color:var(--tenue);font-size:14px}
   .resumen strong{color:var(--texto)}
   .nuevas{color:var(--ok)!important}
-  /* hoja de filtros */
   .hoja{display:none;padding:4px 14px 12px}
   .hoja.abierta{display:block}
   .grupo{margin-top:12px}
@@ -46,28 +47,36 @@
   .grupo .chips{display:flex;flex-wrap:wrap;gap:8px}
   select{width:100%;height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--panel);color:var(--texto);padding:0 10px;font:inherit;font-size:16px}
   .limpiar{margin-top:14px;width:100%;height:44px;border-radius:12px;border:1px solid var(--linea);background:transparent;color:var(--tenue);font:inherit}
-  /* lista */
-  .lista{padding:4px 14px 20px}
-  .dia{margin:20px 2px 8px;color:var(--tenue);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.7px}
-  .tarjeta{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:14px;margin-bottom:10px}
-  .tarjeta.vista{opacity:.5}
-  .tarjeta.nueva{border-color:#2f7a57;box-shadow:inset 3px 0 0 var(--ok)}
+  .lista{padding:8px 14px 20px}
+  .proc{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:14px;margin-bottom:12px}
+  .proc.viejo{opacity:.62}
+  .proc.nuevo{border-color:#2f7a57;box-shadow:inset 3px 0 0 var(--ok)}
   .cab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .muni{font-weight:700;font-size:17px}
+  .muni{font-weight:700;font-size:18px}
   .prov{color:var(--tenue);font-size:13px}
-  .etqs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .etq{font-size:12px;border-radius:6px;padding:3px 8px;background:#253760;color:#d2e1ff}
-  .etq.bolsa{background:#43350f;color:var(--acento);font-weight:600}
-  .etq.fase{background:#2a2f3b;color:#d6dbe6}
-  .etq.nuevo{background:#123f2c;color:var(--ok);font-weight:600}
-  .titulo{margin-top:8px;color:#d5dcec;font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  .plaza{margin-top:2px;font-size:15px;color:#d5dcec;font-weight:600}
+  .estado{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;border-radius:8px;padding:4px 9px}
+  .e-abierto{background:#123f2c;color:#5fe0a0}
+  .e-nuevo{background:#43350f;color:var(--acento)}
+  .e-en_curso{background:#1d3258;color:#a9c8ff}
+  .e-terminado,.e-parado{background:#2a2f3b;color:#b7bfcf}
+  .etq{display:inline-block;font-size:12px;border-radius:6px;padding:3px 8px;background:#253760;color:#d2e1ff;margin:6px 6px 0 0}
+  .etq.nuevo{background:#123f2c;color:var(--ok);font-weight:700}
+  .ultimo{margin-top:10px;border-top:1px solid var(--linea);padding-top:10px}
+  .meta{color:var(--tenue);font-size:13px}
+  .meta b{color:var(--texto);font-weight:600}
+  .titulo{margin-top:4px;color:#d5dcec;font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
   .titulo.entero{display:block}
-  .fuente{margin-top:6px;color:var(--tenue);font-size:12px}
   .acc{display:flex;gap:8px;margin-top:12px}
   .abrir{flex:1;display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:var(--azul);color:#04122b;font-weight:700;text-decoration:none}
   .ico{width:48px;height:44px;border-radius:12px;border:1px solid var(--linea);background:var(--panel2);color:var(--tenue);font-size:20px;cursor:pointer}
   .ico.on{color:var(--acento);border-color:var(--acento)}
   .ico.visto.on{color:var(--ok);border-color:var(--ok)}
+  .hist{margin-top:10px;width:100%;min-height:44px;border-radius:12px;border:1px dashed var(--linea);background:transparent;color:var(--tenue);font:inherit;font-size:14px}
+  .historial{margin-top:8px}
+  .h{display:block;padding:10px 0;border-top:1px solid var(--linea);color:var(--texto);text-decoration:none}
+  .h .meta{display:block}
+  .h span.t{display:block;font-size:14px;color:#c7d0e3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .mas{display:block;width:100%;height:48px;border-radius:12px;border:1px solid var(--linea);background:var(--panel);color:var(--texto);font:inherit;margin-top:6px}
   .vacio{text-align:center;color:var(--tenue);padding:40px 10px}
   footer{padding:10px 14px 30px;color:var(--tenue);font-size:13px;line-height:1.6}
@@ -89,11 +98,13 @@
   </div>
   <div class="hoja" id="hoja">
     <div class="grupo"><h3>Provincia</h3><div class="chips" id="fProv"></div></div>
-    <div class="grupo"><h3>Tipo</h3><div class="chips" id="fTipo"></div></div>
-    <div class="grupo"><h3>Momento del proceso</h3><div class="chips" id="fFase"></div></div>
+    <div class="grupo"><h3>Qué se ofrece</h3><div class="chips" id="fClase"></div></div>
+    <div class="grupo"><h3>Plaza</h3><div class="chips" id="fCat"></div></div>
+    <div class="grupo"><h3>Estado</h3><div class="chips" id="fEstado"></div></div>
     <div class="grupo"><h3>Municipio</h3><select id="muni"><option value="">Todos los municipios</option></select></div>
     <button class="limpiar" id="limpiar">Quitar filtros</button>
   </div>
+  <div class="alertas" id="alertas"></div>
   <div class="vistas" id="vistas"></div>
   <div class="resumen" id="resumen"></div>
   <div class="lista" id="lista"></div>
@@ -104,132 +115,159 @@
 let D = /*DATOS*/null;
 const $ = s => document.querySelector(s);
 const LS = {get:(k,d)=>{try{return JSON.parse(localStorage.getItem('vigia_'+k))??d}catch{return d}}, set:(k,v)=>{try{localStorage.setItem('vigia_'+k,JSON.stringify(v))}catch{}}};
-const sigo = new Set(LS.get('sigo',[])), vistas = new Set(LS.get('vistas',[]));
-const E = {prov:new Set(), tipo:new Set(), fase:new Set(), muni:'', q:'', ver:'todo', limite:40};
+const sigo = new Set(LS.get('sigo',[])); const vistos = LS.get('vistos2',{});
+const E = {prov:new Set(), clase:new Set(), cat:new Set(), estado:new Set(), muni:'', q:'', ver:'activos', limite:30};
 const hoy = new Date();
-const dias = f => (hoy - new Date(f+'T12:00')) / 864e5;
 const sinTilde = s => (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const fechaLarga = f => new Date(f+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
-let C = [], NUEVAS = new Set(), ETQ = {};
+const fcorta = f => new Date(f+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
+const ESTADOS = {abierto:'Plazo abierto', nuevo:'Convocatoria reciente', en_curso:'En marcha', terminado:'Terminado', parado:'Sin novedades'};
+const CLASES = {bolsa:'Bolsas e interinos', plazas:'Plazas (oposición / movilidad)', comision:'Comisiones de servicios'};
+const CATS = {agente:'Agente', oficial:'Oficial', inspector:'Inspector/a', subinspector:'Subinspector/a', intendente:'Intendente', comisario:'Comisario/a'};
+let P = [], NUEVOS = new Set(), FASE = {};
 
-/* «Nuevo» = no estaba la última vez que abrió la app en este móvil (la primera vez: lo de los últimos 7 días). */
-function calculaNuevas(){
-  const guardadas = sessionStorage.getItem('vigia_nuevas_' + D.generado);
-  if (guardadas) { NUEVAS = new Set(JSON.parse(guardadas)); return; }
-  const conocidas = LS.get('conocidas', null);
-  NUEVAS = new Set(C.filter(c => conocidas ? !conocidas.includes(c.id) : dias(c.fecha) <= 7).map(c => c.id));
-  sessionStorage.setItem('vigia_nuevas_' + D.generado, JSON.stringify([...NUEVAS]));
-  LS.set('conocidas', C.map(c => c.id));
+/* «Nuevo» = anuncio que no estaba la última vez que se abrió la app en este móvil (la primera vez: últimos 7 días). */
+function calculaNuevos(){
+  const clave = 'vigia_nuevos_' + D.generado, g = sessionStorage.getItem(clave);
+  if (g) { NUEVOS = new Set(JSON.parse(g)); return; }
+  const conocidos = LS.get('conocidos', null), todos = P.flatMap(p => p.anuncios);
+  NUEVOS = new Set(todos.filter(a => conocidos ? !conocidos.includes(a.id) : (hoy - new Date(a.fecha+'T12:00'))/864e5 <= 7).map(a => a.id));
+  sessionStorage.setItem(clave, JSON.stringify([...NUEVOS]));
+  LS.set('conocidos', todos.map(a => a.id));
 }
+const esNuevo = p => p.anuncios.some(a => NUEVOS.has(a.id));
+const esVisto = p => vistos[p.id] === p.anuncios.length;
+const activo = p => p.estado !== 'terminado' && p.estado !== 'parado';
 
-function chip(txt, activo, alPulsar){
-  const b = document.createElement('button'); b.className='chip'; b.textContent=txt; b.setAttribute('aria-pressed', !!activo);
-  b.onclick = alPulsar; return b;
+function chip(txt, on, fn){ const b=document.createElement('button'); b.className='chip'; b.textContent=txt; b.setAttribute('aria-pressed', !!on); b.onclick=fn; return b; }
+function grupo(sel, pares, set){
+  const el=$(sel); el.innerHTML='';
+  pares.forEach(([v,t]) => { const b = chip(t, set.has(v), () => { set.has(v)?set.delete(v):set.add(v); b.setAttribute('aria-pressed', set.has(v)); E.limite=30; pinta(); }); el.appendChild(b); });
 }
-
 function montaFiltros(){
-  const cuenta = f => C.filter(f).length;
-  const grupo = (sel, pares, set) => { const el=$(sel); el.innerHTML='';
-    pares.forEach(([v,t]) => { const b = chip(t, set.has(v), () => { set.has(v)?set.delete(v):set.add(v); b.setAttribute('aria-pressed', set.has(v)); E.limite=40; pinta(); }); el.appendChild(b); }); };
-  grupo('#fProv', ['Valencia','Alicante','Castellón'].map(p=>[p, `${p} · ${cuenta(c=>c.provincia===p)}`]), E.prov);
-  grupo('#fTipo', D.tipos.filter(([k])=>cuenta(c=>c.tipos.includes(k))).map(([k,e])=>[k, `${e} · ${cuenta(c=>c.tipos.includes(k))}`]), E.tipo);
-  grupo('#fFase', D.fases.filter(([k])=>cuenta(c=>c.fase===k)).map(([k,e])=>[k, `${e} · ${cuenta(c=>c.fase===k)}`]), E.fase);
-  const m = $('#muni'); m.length = 1;
-  [...new Set(C.map(c=>c.municipio).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).forEach(x => m.add(new Option(`${x} (${cuenta(c=>c.municipio===x)})`, x)));
+  const n = f => P.filter(f).length;
+  grupo('#fProv', ['Valencia','Alicante','Castellón'].map(p=>[p, `${p} · ${n(x=>x.provincia===p)}`]), E.prov);
+  grupo('#fClase', Object.entries(CLASES).filter(([k])=>n(x=>x.clase===k)).map(([k,e])=>[k, `${e} · ${n(x=>x.clase===k)}`]), E.clase);
+  grupo('#fCat', Object.entries(CATS).filter(([k])=>n(x=>x.cat===k)).map(([k,e])=>[k, `${e} · ${n(x=>x.cat===k)}`]), E.cat);
+  grupo('#fEstado', Object.entries(ESTADOS).filter(([k])=>n(x=>x.estado===k)).map(([k,e])=>[k, `${e} · ${n(x=>x.estado===k)}`]), E.estado);
+  const m=$('#muni'); m.length=1;
+  [...new Set(P.map(p=>p.municipio).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).forEach(x => m.add(new Option(`${x} (${n(p=>p.municipio===x)})`, x)));
   m.value = E.muni;
-  const V = $('#vistas'); V.innerHTML='';
-  [['todo','Todo'],['nuevas',`Nuevas · ${NUEVAS.size}`],['bolsas',`Bolsas · ${cuenta(c=>c.tipos.includes('bolsa'))}`],['sigo','★ Mis municipios'],['pendientes','Sin ver']]
-    .forEach(([v,t]) => V.appendChild(chip(t, E.ver===v, () => { E.ver=v; E.limite=40; [...V.children].forEach(x=>x.setAttribute('aria-pressed', x.textContent===t)); pinta(); })));
+  const V=$('#vistas'); V.innerHTML='';
+  [['activos',`Activos · ${n(activo)}`],['abierto',`Plazo abierto · ${n(p=>p.estado==='abierto')}`],['nuevos',`Novedades · ${n(esNuevo)}`],
+   ['bolsas',`Bolsas · ${n(p=>p.clase==='bolsa' && activo(p))}`],['sigo','★ Mis municipios'],['todo',`Todo · ${P.length}`]]
+    .forEach(([v,t]) => V.appendChild(chip(t, E.ver===v, () => { E.ver=v; E.limite=30; [...V.children].forEach(x=>x.setAttribute('aria-pressed', x.textContent===t)); pinta(); })));
 }
 
-function pasa(c){
-  if (E.prov.size && !E.prov.has(c.provincia)) return false;
-  if (E.tipo.size && !c.tipos.some(t=>E.tipo.has(t))) return false;
-  if (E.fase.size && !E.fase.has(c.fase)) return false;
-  if (E.muni && c.municipio !== E.muni) return false;
-  if (E.ver==='nuevas' && !NUEVAS.has(c.id)) return false;
-  if (E.ver==='bolsas' && !c.tipos.includes('bolsa')) return false;
-  if (E.ver==='sigo' && !sigo.has(c.municipio)) return false;
-  if (E.ver==='pendientes' && vistas.has(c.id)) return false;
-  if (E.q && !sinTilde(c.municipio+' '+c.titulo+' '+(c.organismo||'')).includes(E.q)) return false;
+function pasa(p){
+  if (E.prov.size && !E.prov.has(p.provincia)) return false;
+  if (E.clase.size && !E.clase.has(p.clase)) return false;
+  if (E.cat.size && !E.cat.has(p.cat)) return false;
+  if (E.estado.size && !E.estado.has(p.estado)) return false;
+  if (E.muni && p.municipio !== E.muni) return false;
+  if (E.ver==='activos' && !activo(p)) return false;
+  if (E.ver==='abierto' && p.estado!=='abierto') return false;
+  if (E.ver==='nuevos' && !esNuevo(p)) return false;
+  if (E.ver==='bolsas' && !(p.clase==='bolsa' && activo(p))) return false;
+  if (E.ver==='sigo' && !sigo.has(p.municipio)) return false;
+  if (E.q && !sinTilde(p.municipio+' '+p.plaza+' '+p.anuncios.map(a=>a.titulo).join(' ')).includes(E.q)) return false;
   return true;
 }
 
-function tarjeta(c){
-  const t = document.createElement('article');
-  t.className = 'tarjeta' + (vistas.has(c.id)?' vista':'') + (NUEVAS.has(c.id)?' nueva':'');
-  const etqs = (NUEVAS.has(c.id)?'<span class="etq nuevo">Nuevo</span>':'')
-    + c.tipos.filter(k=>k!=='otros').map(k=>`<span class="etq ${k}">${ETQ[k]}</span>`).join('')
-    + (c.fase!=='otros'?`<span class="etq fase">${ETQ['f_'+c.fase]}</span>`:'');
-  t.innerHTML = `<div class="cab"><span class="muni"></span><span class="prov">${c.provincia||''}</span></div>
-    <div class="etqs">${etqs}</div><div class="titulo"></div>
-    <div class="fuente">${c.fuente} · ${new Date(c.fecha+'T12:00').toLocaleDateString('es-ES')}</div>
-    <div class="acc"><a class="abrir" target="_blank" rel="noopener">Abrir anuncio</a>
-      ${c.municipio?`<button class="ico sigo ${sigo.has(c.municipio)?'on':''}" aria-label="Seguir ${c.municipio}">★</button>`:''}
-      <button class="ico visto ${vistas.has(c.id)?'on':''}" aria-label="Marcar como visto">✓</button></div>`;
-  t.querySelector('.muni').textContent = c.municipio || c.organismo || 'Otro organismo';
-  const ti = t.querySelector('.titulo'); ti.textContent = c.titulo; ti.onclick = () => ti.classList.toggle('entero');
-  t.querySelector('.abrir').href = c.url;
-  const s = t.querySelector('.sigo');
-  if (s) s.onclick = () => { sigo.has(c.municipio)?sigo.delete(c.municipio):sigo.add(c.municipio); LS.set('sigo',[...sigo]); pinta(); };
-  t.querySelector('.visto').onclick = () => { vistas.has(c.id)?vistas.delete(c.id):vistas.add(c.id); LS.set('vistas',[...vistas]); pinta(); };
+function tarjeta(p){
+  const t=document.createElement('article'), u=p.anuncios[0];
+  t.className='proc' + (activo(p)?'':' viejo') + (esNuevo(p)?' nuevo':'');
+  const nNuevos = p.anuncios.filter(a=>NUEVOS.has(a.id)).length;
+  t.innerHTML = `<div class="cab"><span class="muni"></span><span class="prov">${p.provincia||''}</span></div>
+    <div class="plaza"></div>
+    <span class="estado e-${p.estado}"></span>${nNuevos?`<span class="etq nuevo">${nNuevos===1?'Novedad':nNuevos+' novedades'}</span>`:''}
+    <div class="ultimo"><div class="meta">Último anuncio: <b>${fcorta(u.fecha)}</b> · ${u.fuente}${FASE[u.fase]?' · '+FASE[u.fase]:''}</div>
+      <div class="titulo"></div>
+      <div class="acc"><a class="abrir" target="_blank" rel="noopener">Abrir anuncio</a>
+        ${p.municipio?`<button class="ico sigo ${sigo.has(p.municipio)?'on':''}" aria-label="Seguir ${p.municipio}">★</button>`:''}
+        <button class="ico visto ${esVisto(p)?'on':''}" aria-label="Marcar como revisado">✓</button></div></div>
+    ${p.anuncios.length>1?`<button class="hist">Historial del proceso (${p.anuncios.length-1} anteriores)</button><div class="historial" hidden></div>`:''}`;
+  t.querySelector('.muni').textContent = p.municipio || 'Otro organismo';
+  t.querySelector('.plaza').textContent = p.plaza;
+  t.querySelector('.estado').textContent = p.estado_texto;
+  const ti=t.querySelector('.titulo'); ti.textContent=u.titulo; ti.onclick=()=>ti.classList.toggle('entero');
+  t.querySelector('.abrir').href=u.url;
+  const s=t.querySelector('.sigo'); if (s) s.onclick=()=>{ sigo.has(p.municipio)?sigo.delete(p.municipio):sigo.add(p.municipio); LS.set('sigo',[...sigo]); pinta(); };
+  t.querySelector('.visto').onclick=()=>{ esVisto(p)?delete vistos[p.id]:vistos[p.id]=p.anuncios.length; LS.set('vistos2',vistos); pinta(); };
+  const hb=t.querySelector('.hist');
+  if (hb) hb.onclick=()=>{ const h=t.querySelector('.historial');
+    if (!h.childElementCount) p.anuncios.slice(1).forEach(a=>{ const e=document.createElement('a'); e.className='h'; e.href=a.url; e.target='_blank'; e.rel='noopener';
+      e.innerHTML=`<span class="meta"><b>${fcorta(a.fecha)}</b> · ${a.fuente}${FASE[a.fase]?' · '+FASE[a.fase]:''}${NUEVOS.has(a.id)?' · <span class="ok">nuevo</span>':''}</span><span class="t"></span>`;
+      e.querySelector('.t').textContent=a.titulo; h.appendChild(e); });
+    h.hidden=!h.hidden; hb.textContent = h.hidden ? `Historial del proceso (${p.anuncios.length-1} anteriores)` : 'Ocultar historial'; };
   return t;
 }
 
 function pinta(){
-  const sel = C.filter(pasa), L = $('#lista'); L.innerHTML='';
-  const nF = E.prov.size + E.tipo.size + E.fase.size + (E.muni?1:0);
-  $('#nF').hidden = !nF; $('#nF').textContent = nF;
-  $('#resumen').innerHTML = `<strong>${sel.length}</strong> publicaciones` + (NUEVAS.size ? ` · <span class="nuevas">${NUEVAS.size} nuevas desde tu última visita</span>` : '');
-  if (!sel.length){ L.innerHTML = '<div class="vacio">No hay publicaciones con estos filtros.</div>'; return; }
-  let dia = '';
-  const frag = document.createDocumentFragment();
-  sel.slice(0, E.limite).forEach(c => {
-    if (c.fecha !== dia){ dia = c.fecha; const h=document.createElement('div'); h.className='dia'; h.textContent = fechaLarga(dia); frag.appendChild(h); }
-    frag.appendChild(tarjeta(c));
+  const sel=P.filter(pasa), L=$('#lista'); L.innerHTML='';
+  const nF=E.prov.size+E.clase.size+E.cat.size+E.estado.size+(E.muni?1:0);
+  $('#nF').hidden=!nF; $('#nF').textContent=nF;
+  const nn = P.filter(esNuevo).length;
+  $('#resumen').innerHTML = `<strong>${sel.length}</strong> procesos` + (nn?` · <span class="nuevas">${nn} con novedades desde tu última visita</span>`:'');
+  if (!sel.length){ L.innerHTML='<div class="vacio">No hay procesos con estos filtros.</div>'; return; }
+  const frag=document.createDocumentFragment(); sel.slice(0,E.limite).forEach(p=>frag.appendChild(tarjeta(p))); L.appendChild(frag);
+  if (sel.length>E.limite){ const b=document.createElement('button'); b.className='mas'; b.textContent=`Ver más (${sel.length-E.limite})`; b.onclick=()=>{E.limite+=30; pinta();}; L.appendChild(b); }
+}
+
+function cuando(iso){
+  const g = new Date(iso), h = g.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+  const dia = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const dif = Math.round((dia(new Date()) - dia(g)) / 864e5);
+  return dif === 0 ? 'hoy a las ' + h : dif === 1 ? 'ayer a las ' + h : 'el ' + g.toLocaleDateString('es-ES',{day:'numeric',month:'long'}) + ' a las ' + h;
+}
+/* Avisos visibles: datos viejos (más de 36 h) y fuentes que no se pueden leer (se mantiene lo que ya había). */
+function avisos(){
+  const A = $('#alertas'); A.innerHTML = '';
+  const horas = (Date.now() - new Date(D.generado)) / 36e5;
+  if (horas > 36) {
+    const e = document.createElement('div'); e.className = 'alerta';
+    e.innerHTML = '<b>Puede que no esté al día.</b> La última revisión de los boletines fue ' + cuando(D.generado) + '. Confirma las novedades en los boletines oficiales.';
+    A.appendChild(e);
+  }
+  Object.entries(D.fuentes).filter(([n,f]) => f.error_desde).forEach(([n,f]) => {
+    const e = document.createElement('div'); e.className = 'alerta leve';
+    e.innerHTML = `<b>${n}:</b> no se puede leer desde ${cuando(f.error_desde)}. Se mantiene lo que ya había`
+      + (f.ultimo ? ` (último boletín leído: ${new Date(f.ultimo+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'long'})})` : '') + '.';
+    A.appendChild(e);
   });
-  L.appendChild(frag);
-  if (sel.length > E.limite){ const b=document.createElement('button'); b.className='mas'; b.textContent=`Ver más (${sel.length-E.limite})`; b.onclick=()=>{E.limite+=40; pinta();}; L.appendChild(b); }
 }
 
 function arranca(){
-  C = D.convocatorias;
-  ETQ = Object.fromEntries([...D.tipos, ...D.fases.map(([k,e])=>['f_'+k,e])]);
-  const g = new Date(D.generado);
-  $('#act').textContent = 'Actualizado ' + g.toLocaleDateString('es-ES',{day:'numeric',month:'short'}) + ', ' + g.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-  calculaNuevas(); montaFiltros(); pinta();
-  $('#pie').innerHTML = 'Revisa cada día el BOE, el DOGV y los boletines de Valencia, Alicante y Castellón (últimos ' + D.dias + ' días).<br>'
-    + Object.entries(D.fuentes).map(([n,e]) => `${n} <span class="${e.ok?'ok':'mal'}">${e.ok?'✓':'✗ sin respuesta'}</span>`).join(' · ')
-    + '<br>Comprueba siempre plazos y requisitos en el anuncio oficial.';
+  P = D.procesos; FASE = Object.fromEntries(D.fases);
+  $('#act').textContent = 'Revisado ' + cuando(D.generado);
+  avisos();
+  calculaNuevos(); montaFiltros(); pinta();
+  $('#pie').innerHTML = 'Revisa cada día todos los anuncios del BOE, el DOGV y los boletines de Valencia, Alicante y Castellón. Muestra los procesos con algún anuncio en los últimos '+Math.round(D.dias/30)+' meses.<br>'
+    + 'Último boletín leído: ' + Object.entries(D.fuentes).map(([n,e]) => `${n} <span class="${e.ok?'ok':'mal'}">${e.ok?'✓':'✗'}</span>${e.ultimo?' '+new Date(e.ultimo+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'numeric'}):''}`).join(' · ')
+    + '<br>Los plazos son aproximados (días hábiles sin contar festivos locales). Confírmalos siempre en el anuncio oficial. No incluye lo que un ayuntamiento publique solo en su web.';
 }
 
-$('#q').oninput = e => { E.q = sinTilde(e.target.value.trim()); E.limite=40; pinta(); };
-$('#muni').onchange = e => { E.muni = e.target.value; E.limite=40; pinta(); };
-$('#btnF').onclick = () => { const h=$('#hoja'); h.classList.toggle('abierta'); $('#btnF').setAttribute('aria-expanded', h.classList.contains('abierta')); };
-$('#limpiar').onclick = () => { E.prov.clear(); E.tipo.clear(); E.fase.clear(); E.muni=''; montaFiltros(); pinta(); };
+$('#q').oninput=e=>{E.q=sinTilde(e.target.value.trim()); E.limite=30; pinta();};
+$('#muni').onchange=e=>{E.muni=e.target.value; E.limite=30; pinta();};
+$('#btnF').onclick=()=>{const h=$('#hoja'); h.classList.toggle('abierta'); $('#btnF').setAttribute('aria-expanded', h.classList.contains('abierta'));};
+$('#limpiar').onclick=()=>{E.prov.clear();E.clase.clear();E.cat.clear();E.estado.clear();E.muni='';montaFiltros();pinta();};
 
 arranca();
+setInterval(() => { $('#act').textContent = 'Revisado ' + cuando(D.generado); avisos(); }, 600000);
 
-/* Si está publicada en internet: datos del día y app instalable. */
 if (location.protocol.startsWith('http')) {
-  fetch('datos.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(n => {
-    if (n && n.generado > D.generado) { D = n; arranca(); }
-  }).catch(()=>{});
+  if ((Date.now() - new Date(D.generado)) / 36e5 > 6) fetch('datos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(n=>{ if(n && n.generado>D.generado){D=n; arranca();} }).catch(()=>{});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 
-/* Cómo ponerla en la pantalla de inicio */
 const enApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 if (!enApp && !LS.get('sin_instalar', false)) {
-  const box = $('#instalar'); box.hidden = false;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  box.innerHTML = ios
-    ? '<b>Tenla como una app:</b> pulsa el botón Compartir de Safari y luego «Añadir a pantalla de inicio».'
-    : '<b>Tenla como una app:</b> en el menú del navegador (⋮), pulsa «Añadir a pantalla de inicio» o «Instalar aplicación».';
-  let aviso;
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); aviso = e;
-    const b = document.createElement('button'); b.textContent = 'Instalar Vigía'; b.onclick = () => aviso.prompt(); box.appendChild(document.createElement('br')); box.appendChild(b); });
-  addEventListener('appinstalled', () => { box.hidden = true; LS.set('sin_instalar', true); });
+  const box=$('#instalar'); box.hidden=false;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  box.innerHTML = ios ? '<b>Tenla como una app:</b> pulsa el botón Compartir de Safari y luego «Añadir a pantalla de inicio».'
+                      : '<b>Tenla como una app:</b> en el menú del navegador (⋮), pulsa «Añadir a pantalla de inicio» o «Instalar aplicación».';
+  let ev;
+  addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); ev=e; const b=document.createElement('button'); b.textContent='Instalar Vigía'; b.onclick=()=>ev.prompt(); box.appendChild(document.createElement('br')); box.appendChild(b); });
+  addEventListener('appinstalled', ()=>{ box.hidden=true; LS.set('sin_instalar', true); });
 }
 </script>
 </body>

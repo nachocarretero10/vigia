@@ -10,19 +10,22 @@ No usa IA: lee los boletines y filtra por palabras clave.
 ## Qué hay en la carpeta
 | Archivo | Qué es |
 |---|---|
-| `buscar.py` | Lee los boletines y escribe `docs/datos.json` y `docs/index.html` (Python 3, sin instalar nada más) |
+| `buscar.py` | Lee los boletines y escribe `datos/` y `docs/` (Python 3 + `pypdf`, ver `requirements.txt`) |
 | `plantilla.html` | Diseño de la app; `buscar.py` le mete los datos |
 | `docs/` | La app publicada: página, datos, icono, manifest y service worker (instalable y usable sin conexión) |
-| `.github/workflows/actualizar.yml` | Tarea diaria de GitHub: ejecuta `buscar.py` y guarda `docs/` |
+| `.github/workflows/actualizar.yml` | Tarea diaria de GitHub: ejecuta `buscar.py` y guarda `docs/` y `datos/` |
 
-## De dónde salen los datos
+## De dónde salen los datos (se lee CADA boletín entero y se filtra aquí)
 | Fuente | Cómo se lee |
 |---|---|
-| BOE | API de datos abiertos (sumario diario); se lee el texto de cada anuncio de ayuntamientos de la CV |
-| DOGV | API JSON del portal del DOGV (sumario por fecha) |
-| BOP Valencia | Buscador del portal («policia local» + fechas), todas las páginas |
-| BOP Alicante | Servicio de consulta por fecha de la sede electrónica |
-| BOP Castellón | Boletines anteriores del buscador (los ~30 últimos, unos dos meses y medio) |
+| BOE | API de datos abiertos: sumario de cada día; de los anuncios de ayuntamientos de la CV se lee el texto (dice qué plazas son y el plazo) |
+| DOGV | API JSON del portal: calendario de números y sumario completo de cada fecha |
+| BOP Valencia | Calendario del portal: el boletín completo de cada día, página a página, comprobando que no falta ningún anuncio |
+| BOP Alicante | Servicio de consulta por fecha de la sede electrónica (todos los edictos del día) |
+| BOP Castellón | Lista de todos los anuncios de cada mes + búsqueda de texto completo («policia», «agent»); el título se saca del PDF |
 
-Los tablones de anuncios de cada ayuntamiento no se revisan.
-«Nuevo» = no estaba la última vez que se abrió la app en ese móvil (se guarda en el propio móvil).
+- `datos/archivo.json`: todo lo que puede ser de Policía Local (unos 13 meses), para no volver a leerlo cada día. La tarea diaria repasa los últimos 10 días.
+- `datos/auditoria.json`: anuncios y días leídos por fuente, y días laborables sin boletín (para detectar huecos).
+- Primera vez o para rehacerlo todo: `python buscar.py --dias 400` (unos 8 minutos).
+- La app agrupa por proceso (municipio + plaza + bolsa/plazas/comisión), enseña arriba el último anuncio y el historial debajo, y calcula «plazo abierto hasta…» cuando el anuncio dice los días (aproximado).
+- No se revisan las webs de cada ayuntamiento.

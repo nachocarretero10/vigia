@@ -43,10 +43,9 @@ Lo que puede hacer dentro: filtrar por provincia, tipo y municipio; ★ para seg
 La etiqueta verde **Nuevo** marca lo que ha salido desde la última vez que abrió la app.
 
 ## Si algo falla
-- **La pestaña Actions sale en rojo:** abre la ejecución y mira el último paso. Lo normal es que un boletín no haya respondido ese día; al día siguiente vuelve a intentarlo. Si sale en rojo varios días seguidos, pásame el texto del error.
-- **Abajo, en la app, una fuente sale con ✗:** ese día ese boletín no contestó. Las demás siguen funcionando.
-- **GitHub avisa de que ha desactivado la revisión** (pasa si un repositorio está 60 días sin actividad): en **Actions**, pulsa **Enable workflow**.
-- **No sé si los boletines dejan entrar a los servidores de GitHub,** que están fuera de España. Lo sabremos en el paso 5: si las cinco fuentes salen con ✓, todo está bien.
+- **Arriba, en la app, sale en rojo «Puede que no esté al día»:** hace más de 36 horas que no se revisan los boletines. Mira la pestaña **Actions** del repositorio: si la última ejecución está en rojo, pásame el texto del error.
+- **Sale en amarillo «BOP … no se puede leer desde …»:** ese boletín no contesta. La app conserva lo que ya tenía y lo vuelve a intentar en cada pasada; si sigue más de dos o tres días, avísame.
+- La tarea guarda siempre un cambio en cada pasada (aunque no haya anuncios), así que GitHub no la apaga por inactividad.
 
 ## Para probarla en el portátil sin publicar
 Doble clic en `ACTUALIZAR_Y_ABRIR.cmd`: revisa los boletines y abre `docs\index.html`.
