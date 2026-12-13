@@ -119,7 +119,7 @@ const sigo = new Set(LS.get('sigo',[])); const vistos = LS.get('vistos2',{});
 const E = {prov:new Set(), clase:new Set(), cat:new Set(), estado:new Set(), muni:'', q:'', ver:'activos', limite:30};
 const hoy = new Date();
 const sinTilde = s => (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const fcorta = f => new Date(f+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
+const fcorta = (f, aprox) => aprox ? new Date(f+'T12:00').toLocaleDateString('es-ES',{month:'long',year:'numeric'}) : new Date(f+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
 const ESTADOS = {abierto:'Plazo abierto', nuevo:'Convocatoria reciente', en_curso:'En marcha', terminado:'Terminado', parado:'Sin novedades'};
 const CLASES = {bolsa:'Bolsas e interinos', plazas:'Plazas (oposición / movilidad)', comision:'Comisiones de servicios'};
 const CATS = {agente:'Agente', oficial:'Oficial', inspector:'Inspector/a', subinspector:'Subinspector/a', intendente:'Intendente', comisario:'Comisario/a'};
@@ -180,7 +180,7 @@ function tarjeta(p){
   t.innerHTML = `<div class="cab"><span class="muni"></span><span class="prov">${p.provincia||''}</span></div>
     <div class="plaza"></div>
     <span class="estado e-${p.estado}"></span>${nNuevos?`<span class="etq nuevo">${nNuevos===1?'Novedad':nNuevos+' novedades'}</span>`:''}
-    <div class="ultimo"><div class="meta">Último anuncio: <b>${fcorta(u.fecha)}</b> · ${u.fuente}${FASE[u.fase]?' · '+FASE[u.fase]:''}</div>
+    <div class="ultimo"><div class="meta">Último anuncio: <b>${fcorta(u.fecha,u.aprox)}</b> · ${u.fuente}${FASE[u.fase]?' · '+FASE[u.fase]:''}</div>
       <div class="titulo"></div>
       <div class="acc"><a class="abrir" target="_blank" rel="noopener">Abrir anuncio</a>
         ${p.municipio?`<button class="ico sigo ${sigo.has(p.municipio)?'on':''}" aria-label="Seguir ${p.municipio}">★</button>`:''}
@@ -196,7 +196,7 @@ function tarjeta(p){
   const hb=t.querySelector('.hist');
   if (hb) hb.onclick=()=>{ const h=t.querySelector('.historial');
     if (!h.childElementCount) p.anuncios.slice(1).forEach(a=>{ const e=document.createElement('a'); e.className='h'; e.href=a.url; e.target='_blank'; e.rel='noopener';
-      e.innerHTML=`<span class="meta"><b>${fcorta(a.fecha)}</b> · ${a.fuente}${FASE[a.fase]?' · '+FASE[a.fase]:''}${NUEVOS.has(a.id)?' · <span class="ok">nuevo</span>':''}</span><span class="t"></span>`;
+      e.innerHTML=`<span class="meta"><b>${fcorta(a.fecha,a.aprox)}</b> · ${a.fuente}${FASE[a.fase]?' · '+FASE[a.fase]:''}${NUEVOS.has(a.id)?' · <span class="ok">nuevo</span>':''}</span><span class="t"></span>`;
       e.querySelector('.t').textContent=a.titulo; h.appendChild(e); });
     h.hidden=!h.hidden; hb.textContent = h.hidden ? `Historial del proceso (${p.anuncios.length-1} anteriores)` : 'Ocultar historial'; };
   return t;
@@ -230,7 +230,7 @@ function avisos(){
   }
   Object.entries(D.fuentes).filter(([n,f]) => f.error_desde).forEach(([n,f]) => {
     const e = document.createElement('div'); e.className = 'alerta leve';
-    e.innerHTML = `<b>${n}:</b> no se puede leer desde ${cuando(f.error_desde)}. Se mantiene lo que ya había`
+    e.innerHTML = `<b>${n}:</b> ${n==='Webs municipales' && f.error ? f.error.replace('no responde:', 'no responde la de') : 'no se puede leer'} desde ${cuando(f.error_desde)}. Se mantiene lo que ya había`
       + (f.ultimo ? ` (último boletín leído: ${new Date(f.ultimo+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'long'})})` : '') + '.';
     A.appendChild(e);
   });

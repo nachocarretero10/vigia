@@ -125,13 +125,14 @@ def es_de_policia(texto):
 TIPOS = [  # (clave, etiqueta, patrón)
     ('bolsa', 'Bolsa', r'\bbolsa|\bborsa'),
     ('interino', 'Interinos', r'interin'),
-    ('comision', 'Comisión de servicios', r'comision de servicio|comissio de servei'),
+    ('comision', 'Comisión de servicios', r'comision(es)? de servicio|comissi(o|ons) de servei'),
     ('movilidad', 'Movilidad', r'movilidad|mobilitat'),
     ('oposicion', 'Oposición / plazas', r'oposicio|bases|convocatoria|plazas?\b|places?\b|\boep\b|oferta de empleo|oferta d.ocupacio|proceso selectivo|proces selectiu|provision|provisio|ampliacio'),
 ]
 FASES = [  # (clave, etiqueta, patrón) — orden = prioridad
     ('nombramiento', 'Nombramientos', r'nombramiento|nomenament|toma de posesion|presa de possessio|en practicas|en practiques|cese|\bcessament'),
-    ('resultado', 'Resultados', r'aprobad[oa]s|aprovat|propuesta de|proposta de|relacion de aprobados|calificacion final|qualificacio final|puntuacion|puntuacio|resultado|resultat|orden de prelacion|ordre de prelacio|bolsa constituida|borsa constituida|composicion de la bolsa|composicio de la borsa'),
+    ('resultado', 'Resultados', r'aprobad[oa]s|aprovat|relacion de aprobados|calificacion final|qualificacio final|puntuacion final|puntuacio final|propuesta de nombramiento|proposta de nomenament|orden de prelacion|ordre de prelacio|bolsa constituida|borsa constituida|composicion de la bolsa|composicio de la borsa|constitucion de la bolsa|constitucio de la borsa'),
+    ('notas', 'Notas de pruebas', r'calificacion|qualificacio|\bnotas\b|\bnotes\b|resultado|resultat|plantilla de respuestas|plantilla respuestas|puntuacion'),
     ('listas', 'Listas de admitidos', r'admitid|admes|excluid|exclos|llista|lista'),
     ('examen', 'Exámenes y pruebas', r'examen|ejercicio|exercici|prueba|\bproves\b|\bprova\b|aptitud fisica|psicotecnic|reconocimiento medico|convocatoria (de las|a las) personas aspirantes|crida'),
     ('tribunal', 'Tribunal', r'tribunal|organ tecnic|organo tecnico|comision de valoracion|comissio de valoracio'),
@@ -471,8 +472,16 @@ def fuente_bop_castellon(desde, hasta, cache):
     return out, recuento, fallos
 
 
+def fuente_webs(desde, hasta, cache):
+    """Webs y sedes de los ayuntamientos (Gestiona, Sedipualba y páginas propias): ver webs.py y ayuntamientos.json."""
+    import sys, webs
+    return webs.fuente_webs(desde, hasta, cache, sys.modules[__name__])
+
+
+WEBS = 'Webs municipales'
+FUENTE_WEB = 'Web del Ayuntamiento'
 FUENTES = [('BOE', fuente_boe), ('DOGV', fuente_dogv), ('BOP Valencia', fuente_bop_valencia),
-           ('BOP Alicante', fuente_bop_alicante), ('BOP Castellón', fuente_bop_castellon)]
+           ('BOP Alicante', fuente_bop_alicante), ('BOP Castellón', fuente_bop_castellon), (WEBS, fuente_webs)]
 
 
 # ------------------------------------------------------------------- archivo
@@ -487,7 +496,7 @@ def guarda_archivo(arch):
     os.makedirs(os.path.dirname(ARCHIVO), exist_ok=True)
     limite = (HOY - dt.timedelta(days=VENTANA + 60)).isoformat()
     arch['anuncios'] = {k: v for k, v in arch['anuncios'].items() if v['fecha'] >= limite}
-    arch['textos'] = {k: v for k, v in arch['textos'].items() if k in arch['anuncios'] or k.startswith('BOPC:')}
+    arch['textos'] = {k: v for k, v in arch['textos'].items() if k in arch['anuncios'] or k.startswith(('BOPC:', 'WEB:', '_'))}
     with open(ARCHIVO, 'w', encoding='utf-8') as f:
         json.dump(arch, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 
@@ -578,7 +587,8 @@ def agrupa(sel):
                 plaza=f"{nombres[clase]} · {cats[cat]}", cat=cat, clase=clase,
                 tipos=sorted({t for x in items for t in x['tipos'] if t != 'otros'}),
                 estado=estado, estado_texto=texto, plazo=plazo, ultima=ult['fecha'], inicio=items[-1]['fecha'],
-                anuncios=[{k: x[k] for k in ('id', 'fecha', 'fuente', 'titulo', 'url', 'fase')} for x in items]))
+                anuncios=[dict({k: x[k] for k in ('id', 'fecha', 'fuente', 'titulo', 'url', 'fase')}, **({'aprox': True} if x.get('aprox') else {}))
+                          for x in items]))
     procesos.sort(key=lambda p: p['ultima'], reverse=True)
     return procesos
 
@@ -588,6 +598,9 @@ def auditoria(arch, desde):
     """Días laborables sin datos por fuente (posibles huecos), para revisar a mano."""
     inf = {}
     for fuente, rec in arch['recuento'].items():
+        if fuente == WEBS:
+            inf[fuente] = {'webs_que_responden': len(rec), 'anuncios_de_policia_vistos': sum(rec.values()), 'no_leidos': arch['fallos'].get(fuente, [])}
+            continue
         publica = {5} if fuente == 'BOP Castellón' else set()   # Castellón sale martes, jueves y sábado
         dias_lab = [d.isoformat() for d in entre(desde, HOY) if d.strftime('%m-%d') not in FESTIVOS and
                     ((d.weekday() in (1, 3, 5)) if fuente == 'BOP Castellón' else d.weekday() < 5)]
@@ -621,10 +634,10 @@ def main():
                     aviso(f'  {nombre}: ERROR {e}')
                     estado[nombre] = {'ok': False}
                     salud = arch.setdefault('salud', {}).setdefault(nombre, {})
-                    salud.setdefault('error_desde', AHORA())
+                    salud['error_desde'] = salud.get('error_desde') or AHORA()
                     salud['error'] = 'no responde'
                     continue
-                cand = [x for x in anuncios if x['fuente'] == 'BOE' or CANDIDATO.search(norm(x['titulo'] + ' ' + x.get('organismo', '') + ' ' + x.get('texto', '')[:1500]))]
+                cand = [x for x in anuncios if x['fuente'] in ('BOE', FUENTE_WEB) or CANDIDATO.search(norm(x['titulo'] + ' ' + x.get('organismo', '') + ' ' + x.get('texto', '')[:1500]))]
                 for x in cand:
                     arch['anuncios'][x['id']] = x
                 arch['recuento'].setdefault(nombre, {}).update(recuento)
@@ -634,12 +647,23 @@ def main():
                 estado[nombre] = {'ok': not fallos, 'leidos': len(anuncios), 'dias': len(recuento), 'fallos': len(fallos)}
                 salud = arch.setdefault('salud', {}).setdefault(nombre, {})
                 pendientes = [d for d in arch['fallos'][nombre] if d >= (HOY - dt.timedelta(days=a.dias)).isoformat() or not d[:1].isdigit()]
-                if pendientes:
-                    salud.setdefault('error_desde', AHORA())
+                if nombre == WEBS:   # una web que falla una vez (504, lentitud) no avisa; dos pasadas seguidas, sí
+                    caidas = {re.sub(r'^web ([^:]+):.*$', r'\1', d) for d in fallos}
+                    cuenta = {k: v + 1 for k, v in salud.get('webs_caidas', {}).items() if k in caidas}
+                    cuenta.update({k: 1 for k in caidas if k not in cuenta})
+                    salud['webs_caidas'] = cuenta
+                    malas = sorted(k for k, v in cuenta.items() if v >= 2)
+                    if malas:
+                        salud['error_desde'] = salud.get('error_desde') or AHORA()
+                        salud['error'] = 'no responde: ' + ', '.join(malas)
+                    else:
+                        salud.update(ultimo_ok=AHORA(), error_desde=None, error=None)
+                elif pendientes:
+                    salud['error_desde'] = salud.get('error_desde') or AHORA()
                     salud['error'] = f'{len(pendientes)} boletín(es) sin poder leer'
                 else:
                     salud.update(ultimo_ok=AHORA(), error_desde=None, error=None)
-                aviso(f'  {nombre}: {len(anuncios)} anuncios en {len(recuento)} días · {len(cand)} candidatos'
+                aviso(f'  {nombre}: {len(anuncios)} anuncios en {len(recuento)} {"webs" if nombre == WEBS else "días"} · {len(cand)} candidatos'
                       + (f' · NO LEÍDOS: {", ".join(fallos[:8])}' if fallos else ''))
         guarda_archivo(arch)
 
@@ -682,12 +706,12 @@ def main():
         if x['fecha'] < ventana:
             continue
         texto = x['titulo'] + ' ' + x.get('texto', '')[:1200 if x['fuente'] == 'BOE' else 3000]
-        if not es_de_policia(texto) and x['id'] not in hereda:
+        if x['fuente'] != FUENTE_WEB and not es_de_policia(texto) and x['id'] not in hereda:
             continue
         x = dict(x)
         x['tipos'], x['fase'], x['cats'] = clasifica(x['titulo'] + ' ' + x.get('texto', '')[:600])
         n = norm(x['titulo'])
-        if x['tipos'] == ['otros'] and x['fase'] in ('otros', 'correccion'):
+        if x['tipos'] == ['otros'] and x['fase'] in ('otros', 'correccion') and x['fuente'] != FUENTE_WEB:
             continue  # de Policía Local pero no es empleo (reglamentos, uniformes, vehículos…)
         if re.search(r'relacion de puestos|relacio de llocs|subvenc|convenio|conveni\b|uniform|vehicul|adquisici|suministr|licitaci|contrato|contracte|ordenanza|reglament', n) \
                 and not re.search(r'bolsa|borsa|plaza|plaça|places|convocatoria|aspirant', n):
@@ -708,7 +732,7 @@ def main():
     fuentes = {}
     for nombre, _ in FUENTES:
         rec = arch['recuento'].get(nombre, {})
-        ultimo = max(rec) if rec else None
+        ultimo = max(rec) if rec and nombre != WEBS else None
         salud = arch.get('salud', {}).get(nombre, {})
         fuentes[nombre] = {'ok': not salud.get('error_desde') and bool(rec), 'ultimo': ultimo,
                            'ultimo_ok': salud.get('ultimo_ok') or arch['actualizado'].get(nombre),

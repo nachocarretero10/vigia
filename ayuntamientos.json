@@ -1,0 +1,507 @@
+[
+ {
+  "municipio": "Alaquàs",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "alaquas"
+ },
+ {
+  "municipio": "Alcàsser",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "alcasser"
+ },
+ {
+  "municipio": "Alfafar",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "alfafar"
+ },
+ {
+  "municipio": "Algemesí",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "algemesi"
+ },
+ {
+  "municipio": "Almoradí",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "almoradi"
+ },
+ {
+  "municipio": "Almàssera",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "almassera"
+ },
+ {
+  "municipio": "Altea",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "altea"
+ },
+ {
+  "municipio": "Benejúzar",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "benejuzar"
+ },
+ {
+  "municipio": "Benicàssim",
+  "provincia": "Castellón",
+  "plataforma": "gestiona",
+  "slug": "benicassim"
+ },
+ {
+  "municipio": "Benifaió",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "benifaio"
+ },
+ {
+  "municipio": "Borriana/Burriana",
+  "provincia": "Castellón",
+  "plataforma": "gestiona",
+  "slug": "burriana"
+ },
+ {
+  "municipio": "Bétera",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "betera"
+ },
+ {
+  "municipio": "Callosa de Segura",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "callosadesegura"
+ },
+ {
+  "municipio": "Calp",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "calp"
+ },
+ {
+  "municipio": "Carcaixent",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "carcaixent"
+ },
+ {
+  "municipio": "Castelló de la Plana",
+  "provincia": "Castellón",
+  "plataforma": "gestiona",
+  "slug": "castello"
+ },
+ {
+  "municipio": "El Campello",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "elcampello"
+ },
+ {
+  "municipio": "Enguera",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "enguera"
+ },
+ {
+  "municipio": "Foios",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "foios"
+ },
+ {
+  "municipio": "Gandia",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "gandia"
+ },
+ {
+  "municipio": "Guardamar del Segura",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "guardamardelsegura"
+ },
+ {
+  "municipio": "Massamagrell",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "massamagrell"
+ },
+ {
+  "municipio": "Montesinos (Los)",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "losmontesinos"
+ },
+ {
+  "municipio": "Nules",
+  "provincia": "Castellón",
+  "plataforma": "gestiona",
+  "slug": "nules"
+ },
+ {
+  "municipio": "Oliva",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "oliva"
+ },
+ {
+  "municipio": "Orihuela",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "orihuela"
+ },
+ {
+  "municipio": "Petrer",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "petrer"
+ },
+ {
+  "municipio": "Pobla de Farnals",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "lapobladefarnals"
+ },
+ {
+  "municipio": "Rafelbunyol",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "rafelbunyol"
+ },
+ {
+  "municipio": "Real",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "real"
+ },
+ {
+  "municipio": "Rojales",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "rojales"
+ },
+ {
+  "municipio": "San Miguel de Salinas",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "sanmigueldesalinas"
+ },
+ {
+  "municipio": "Sant Joan d'Alacant",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "santjoandalacant"
+ },
+ {
+  "municipio": "Santa Pola",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "santapola"
+ },
+ {
+  "municipio": "Torreblanca",
+  "provincia": "Castellón",
+  "plataforma": "gestiona",
+  "slug": "torreblanca"
+ },
+ {
+  "municipio": "Torrent",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "torrent"
+ },
+ {
+  "municipio": "Torrevieja",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "torrevieja"
+ },
+ {
+  "municipio": "Villajoyosa",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "villajoyosa"
+ },
+ {
+  "municipio": "Vinaròs",
+  "provincia": "Castellón",
+  "plataforma": "gestiona",
+  "slug": "vinaros"
+ },
+ {
+  "municipio": "Xeraco",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "xeraco"
+ },
+ {
+  "municipio": "Xàbia",
+  "provincia": "Alicante",
+  "plataforma": "gestiona",
+  "slug": "xabia"
+ },
+ {
+  "municipio": "Xàtiva",
+  "provincia": "Valencia",
+  "plataforma": "gestiona",
+  "slug": "xativa"
+ },
+ {
+  "municipio": "Alcoi/Alcoy",
+  "provincia": "Alicante",
+  "plataforma": "pagina",
+  "url": "https://www.alcoi.org/ca/areas/recursos_humanos/",
+  "seguir": true
+ },
+ {
+  "municipio": "Aldaia",
+  "provincia": "Valencia",
+  "plataforma": "pagina",
+  "url": "https://aldaia.es/empleo/es/category/procesos-selectivos/",
+  "seguir": true
+ },
+ {
+  "municipio": "Alicante/Alacant",
+  "provincia": "Alicante",
+  "plataforma": "pagina",
+  "url": "https://w3.alicante.es/rrhh/oposiciones/",
+  "seguir": true,
+  "docs": "bases\\.php|anuncio|edicto|documento"
+ },
+ {
+  "municipio": "Aspe",
+  "provincia": "Alicante",
+  "plataforma": "pagina",
+  "url": "https://aspe.es/seleccion-personal/",
+  "seguir": true
+ },
+ {
+  "municipio": "Benidorm",
+  "provincia": "Alicante",
+  "plataforma": "pagina",
+  "url": "https://benidorm.org/es/ayuntamiento/concejalias/recursos-humanos/procesos-selectivos",
+  "seguir": true
+ },
+ {
+  "municipio": "Llíria",
+  "provincia": "Valencia",
+  "plataforma": "pagina",
+  "url": "https://www.lliria.es/es/pagina/oposiciones",
+  "seguir": true
+ },
+ {
+  "municipio": "Mutxamel",
+  "provincia": "Alicante",
+  "plataforma": "pagina",
+  "url": "https://ayto.mutxamel.org/area/recursos-humanos/procesos-selectivos/",
+  "seguir": true
+ },
+ {
+  "municipio": "Pilar de la Horadada",
+  "provincia": "Alicante",
+  "plataforma": "pagina",
+  "url": "https://sede.pilardelahoradada.org/portal/sede/se_contenedor1.jsp?seccion=s_ldes_d1_v2.jsp&codbusqueda=51&language=es&codResi=1&codMenuPN=22&codMenu=32&layout=se_contenedor1.jsp",
+  "seguir": true
+ },
+ {
+  "municipio": "Riba-roja de Túria",
+  "provincia": "Valencia",
+  "plataforma": "pagina",
+  "url": "http://www.ribarroja.es/tablon_de_anuncios/procesos_selectivos",
+  "seguir": true
+ },
+ {
+  "municipio": "Sueca",
+  "provincia": "Valencia",
+  "plataforma": "pagina",
+  "url": "https://www.sueca.es/val/taxonomy/term/1044",
+  "seguir": true
+ },
+ {
+  "municipio": "Torrent",
+  "provincia": "Valencia",
+  "plataforma": "pagina",
+  "url": "https://torrent.es/empleo-publico/procesos-selectivos/"
+ },
+ {
+  "municipio": "Albal",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "albal"
+ },
+ {
+  "municipio": "Alcúdia de Crespins",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "acrespins",
+  "base": "https://acrespins.sede.dival.es/tablondeanuncios/"
+ },
+ {
+  "municipio": "Benetússer",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "benetusser"
+ },
+ {
+  "municipio": "Benicarló",
+  "provincia": "Castellón",
+  "plataforma": "sedipualba",
+  "slug": "benicarlo"
+ },
+ {
+  "municipio": "Catarroja",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "catarroja"
+ },
+ {
+  "municipio": "Crevillent",
+  "provincia": "Alicante",
+  "plataforma": "sedipualba",
+  "slug": "crevillent"
+ },
+ {
+  "municipio": "Cullera",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "cullera"
+ },
+ {
+  "municipio": "Ibi",
+  "provincia": "Alicante",
+  "plataforma": "sedipualba",
+  "slug": "ibi"
+ },
+ {
+  "municipio": "L'Eliana",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "leliana"
+ },
+ {
+  "municipio": "Manises",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "manises"
+ },
+ {
+  "municipio": "Meliana",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "meliana"
+ },
+ {
+  "municipio": "Mislata",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "mislata"
+ },
+ {
+  "municipio": "Moncada",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "moncada"
+ },
+ {
+  "municipio": "Olleria",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "lolleria"
+ },
+ {
+  "municipio": "Ontinyent",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "ontinyent"
+ },
+ {
+  "municipio": "Paiporta",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "paiporta"
+ },
+ {
+  "municipio": "Picanya",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "picanya"
+ },
+ {
+  "municipio": "Picassent",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "picassent"
+ },
+ {
+  "municipio": "Puçol",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "pucol"
+ },
+ {
+  "municipio": "Quart de Poblet",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "quartdepoblet"
+ },
+ {
+  "municipio": "Requena",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "requena"
+ },
+ {
+  "municipio": "Sagunt/Sagunto",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "sagunt"
+ },
+ {
+  "municipio": "Sant Vicent del Raspeig",
+  "provincia": "Alicante",
+  "plataforma": "sedipualba",
+  "slug": "raspeig"
+ },
+ {
+  "municipio": "Sedaví",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "sedavi"
+ },
+ {
+  "municipio": "Silla",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "silla"
+ },
+ {
+  "municipio": "Tavernes de la Valldigna",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "tavernesdevalldigna",
+  "base": "https://tavernesdevalldigna.sede.dival.es/tablondeanuncios/"
+ },
+ {
+  "municipio": "Vilamarxant",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "vilamarxant"
+ },
+ {
+  "municipio": "Villena",
+  "provincia": "Alicante",
+  "plataforma": "sedipualba",
+  "slug": "villena"
+ },
+ {
+  "municipio": "Xirivella",
+  "provincia": "Valencia",
+  "plataforma": "sedipualba",
+  "slug": "xirivella"
+ }
+]
