@@ -6,14 +6,13 @@
   "no_leidos": []
  },
  "BOP Alicante": {
-  "dias_con_anuncios": 249,
-  "anuncios": 9218,
+  "dias_con_anuncios": 250,
+  "anuncios": 9263,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06",
    "2026-04-16",
-   "2026-06-23",
-   "2026-12-16"
+   "2026-06-23"
   ],
   "no_leidos": []
  },
@@ -45,7 +44,7 @@
  },
  "Webs municipales": {
   "webs_que_responden": 81,
-  "anuncios_de_policia_vistos": 623,
+  "anuncios_de_policia_vistos": 625,
   "no_leidos": [
    "web Alaquàs: <urlopen error timed out>",
    "web Alcàsser: <urlopen error timed out>",
