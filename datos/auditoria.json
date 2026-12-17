@@ -1,7 +1,7 @@
 {
  "BOE": {
   "dias_con_anuncios": 314,
-  "anuncios": 70233,
+  "anuncios": 70156,
   "laborables_sin_anuncios": [],
   "no_leidos": []
  },
@@ -18,13 +18,13 @@
  },
  "BOP Castellón": {
   "dias_con_anuncios": 158,
-  "anuncios": 5747,
+  "anuncios": 5741,
   "laborables_sin_anuncios": [],
   "no_leidos": []
  },
  "BOP Valencia": {
   "dias_con_anuncios": 252,
-  "anuncios": 15536,
+  "anuncios": 15499,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -35,7 +35,7 @@
  },
  "DOGV": {
   "dias_con_anuncios": 254,
-  "anuncios": 12297,
+  "anuncios": 12272,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
