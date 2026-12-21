@@ -1,20 +1,10 @@
 {
  "BOE": {
   "dias_con_anuncios": 313,
-  "anuncios": 69829,
+  "anuncios": 69848,
   "laborables_sin_anuncios": [],
   "no_leidos": [
-   "2026-12-10",
-   "2026-12-11",
-   "2026-12-12",
-   "2026-12-13",
-   "2026-12-14",
-   "2026-12-15",
-   "2026-12-16",
-   "2026-12-17",
-   "2026-12-18",
-   "2026-12-19",
-   "2026-12-20"
+   "2026-12-10"
   ]
  },
  "BOP Alicante": {
@@ -24,7 +14,8 @@
    "2026-04-03",
    "2026-04-06",
    "2026-04-16",
-   "2026-06-23"
+   "2026-06-23",
+   "2026-12-21"
   ],
   "no_leidos": [
    "2026-12-10",
@@ -37,18 +28,19 @@
    "2026-12-17",
    "2026-12-18",
    "2026-12-19",
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-21"
   ]
  },
  "BOP Castellón": {
-  "dias_con_anuncios": 158,
-  "anuncios": 5742,
+  "dias_con_anuncios": 157,
+  "anuncios": 5678,
   "laborables_sin_anuncios": [],
   "no_leidos": []
  },
  "BOP Valencia": {
-  "dias_con_anuncios": 250,
-  "anuncios": 15353,
+  "dias_con_anuncios": 251,
+  "anuncios": 15429,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -58,8 +50,8 @@
   ]
  },
  "DOGV": {
-  "dias_con_anuncios": 252,
-  "anuncios": 12174,
+  "dias_con_anuncios": 253,
+  "anuncios": 12227,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -68,22 +60,17 @@
  },
  "Webs municipales": {
   "webs_que_responden": 81,
-  "anuncios_de_policia_vistos": 597,
+  "anuncios_de_policia_vistos": 621,
   "no_leidos": [
    "web Alaquàs: <urlopen error timed out>",
-   "web Albal: <urlopen error timed out>",
    "web Alcàsser: <urlopen error timed out>",
-   "web Alcúdia de Crespins: <urlopen error timed out>",
    "web Alfafar: <urlopen error timed out>",
    "web Algemesí: <urlopen error timed out>",
    "web Almoradí: <urlopen error timed out>",
    "web Almàssera: <urlopen error timed out>",
    "web Altea: <urlopen error timed out>",
    "web Benejúzar: <urlopen error timed out>",
-   "web Benetússer: <urlopen error timed out>",
-   "web Benicarló: <urlopen error timed out>",
    "web Benicàssim: <urlopen error timed out>",
-   "web Benidorm: <urlopen error timed out>",
    "web Benifaió: <urlopen error timed out>",
    "web Borriana/Burriana: <urlopen error timed out>",
    "web Bétera: <urlopen error timed out>",
@@ -91,56 +78,30 @@
    "web Calp: <urlopen error timed out>",
    "web Carcaixent: <urlopen error timed out>",
    "web Castelló de la Plana: <urlopen error timed out>",
-   "web Catarroja: <urlopen error timed out>",
-   "web Crevillent: <urlopen error timed out>",
-   "web Cullera: <urlopen error timed out>",
    "web El Campello: <urlopen error timed out>",
    "web Enguera: <urlopen error timed out>",
    "web Foios: <urlopen error timed out>",
    "web Gandia: <urlopen error timed out>",
    "web Guardamar del Segura: <urlopen error timed out>",
-   "web Ibi: <urlopen error timed out>",
-   "web L'Eliana: <urlopen error timed out>",
-   "web Manises: <urlopen error timed out>",
    "web Massamagrell: <urlopen error timed out>",
-   "web Meliana: <urlopen error timed out>",
-   "web Mislata: <urlopen error timed out>",
-   "web Moncada: <urlopen error timed out>",
    "web Montesinos (Los): <urlopen error timed out>",
-   "web Mutxamel: <urlopen error timed out>",
    "web Nules: <urlopen error timed out>",
    "web Oliva: <urlopen error timed out>",
-   "web Olleria: <urlopen error timed out>",
-   "web Ontinyent: <urlopen error timed out>",
    "web Orihuela: <urlopen error timed out>",
-   "web Paiporta: <urlopen error timed out>",
    "web Petrer: <urlopen error timed out>",
-   "web Picanya: <urlopen error timed out>",
-   "web Picassent: <urlopen error timed out>",
    "web Pobla de Farnals: <urlopen error timed out>",
-   "web Puçol: <urlopen error timed out>",
-   "web Quart de Poblet: <urlopen error timed out>",
    "web Rafelbunyol: <urlopen error timed out>",
    "web Real: <urlopen error timed out>",
-   "web Requena: <urlopen error timed out>",
    "web Rojales: <urlopen error timed out>",
-   "web Sagunt/Sagunto: <urlopen error timed out>",
    "web San Miguel de Salinas: <urlopen error timed out>",
    "web Sant Joan d'Alacant: <urlopen error timed out>",
-   "web Sant Vicent del Raspeig: <urlopen error timed out>",
    "web Santa Pola: <urlopen error timed out>",
-   "web Sedaví: <urlopen error timed out>",
-   "web Silla: <urlopen error timed out>",
-   "web Tavernes de la Valldigna: <urlopen error timed out>",
    "web Torreblanca: <urlopen error timed out>",
    "web Torrent: <urlopen error timed out>",
    "web Torrevieja: <urlopen error timed out>",
-   "web Vilamarxant: <urlopen error timed out>",
    "web Villajoyosa: <urlopen error timed out>",
-   "web Villena: <urlopen error timed out>",
    "web Vinaròs: <urlopen error timed out>",
    "web Xeraco: <urlopen error timed out>",
-   "web Xirivella: <urlopen error timed out>",
    "web Xàbia: <urlopen error timed out>",
    "web Xàtiva: <urlopen error timed out>"
   ]
