@@ -1,7 +1,7 @@
 {
  "BOE": {
-  "dias_con_anuncios": 313,
-  "anuncios": 69848,
+  "dias_con_anuncios": 314,
+  "anuncios": 70154,
   "laborables_sin_anuncios": [],
   "no_leidos": [
    "2026-12-10"
@@ -15,7 +15,8 @@
    "2026-04-06",
    "2026-04-16",
    "2026-06-23",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "no_leidos": [
    "2026-12-10",
@@ -29,18 +30,19 @@
    "2026-12-18",
    "2026-12-19",
    "2026-12-20",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ]
  },
  "BOP Castellón": {
-  "dias_con_anuncios": 157,
-  "anuncios": 5678,
+  "dias_con_anuncios": 158,
+  "anuncios": 5709,
   "laborables_sin_anuncios": [],
   "no_leidos": []
  },
  "BOP Valencia": {
-  "dias_con_anuncios": 251,
-  "anuncios": 15429,
+  "dias_con_anuncios": 252,
+  "anuncios": 15489,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -50,8 +52,8 @@
   ]
  },
  "DOGV": {
-  "dias_con_anuncios": 253,
-  "anuncios": 12227,
+  "dias_con_anuncios": 254,
+  "anuncios": 12281,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -60,50 +62,7 @@
  },
  "Webs municipales": {
   "webs_que_responden": 81,
-  "anuncios_de_policia_vistos": 621,
-  "no_leidos": [
-   "web Alaquàs: <urlopen error timed out>",
-   "web Alcàsser: <urlopen error timed out>",
-   "web Alfafar: <urlopen error timed out>",
-   "web Algemesí: <urlopen error timed out>",
-   "web Almoradí: <urlopen error timed out>",
-   "web Almàssera: <urlopen error timed out>",
-   "web Altea: <urlopen error timed out>",
-   "web Benejúzar: <urlopen error timed out>",
-   "web Benicàssim: <urlopen error timed out>",
-   "web Benifaió: <urlopen error timed out>",
-   "web Borriana/Burriana: <urlopen error timed out>",
-   "web Bétera: <urlopen error timed out>",
-   "web Callosa de Segura: <urlopen error timed out>",
-   "web Calp: <urlopen error timed out>",
-   "web Carcaixent: <urlopen error timed out>",
-   "web Castelló de la Plana: <urlopen error timed out>",
-   "web El Campello: <urlopen error timed out>",
-   "web Enguera: <urlopen error timed out>",
-   "web Foios: <urlopen error timed out>",
-   "web Gandia: <urlopen error timed out>",
-   "web Guardamar del Segura: <urlopen error timed out>",
-   "web Massamagrell: <urlopen error timed out>",
-   "web Montesinos (Los): <urlopen error timed out>",
-   "web Nules: <urlopen error timed out>",
-   "web Oliva: <urlopen error timed out>",
-   "web Orihuela: <urlopen error timed out>",
-   "web Petrer: <urlopen error timed out>",
-   "web Pobla de Farnals: <urlopen error timed out>",
-   "web Rafelbunyol: <urlopen error timed out>",
-   "web Real: <urlopen error timed out>",
-   "web Rojales: <urlopen error timed out>",
-   "web San Miguel de Salinas: <urlopen error timed out>",
-   "web Sant Joan d'Alacant: <urlopen error timed out>",
-   "web Santa Pola: <urlopen error timed out>",
-   "web Torreblanca: <urlopen error timed out>",
-   "web Torrent: <urlopen error timed out>",
-   "web Torrevieja: <urlopen error timed out>",
-   "web Villajoyosa: <urlopen error timed out>",
-   "web Vinaròs: <urlopen error timed out>",
-   "web Xeraco: <urlopen error timed out>",
-   "web Xàbia: <urlopen error timed out>",
-   "web Xàtiva: <urlopen error timed out>"
-  ]
+  "anuncios_de_policia_vistos": 631,
+  "no_leidos": []
  }
 }
