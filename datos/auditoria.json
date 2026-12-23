@@ -1,22 +1,23 @@
 {
  "BOE": {
   "dias_con_anuncios": 314,
-  "anuncios": 70154,
+  "anuncios": 70130,
   "laborables_sin_anuncios": [],
   "no_leidos": [
    "2026-12-10"
   ]
  },
  "BOP Alicante": {
-  "dias_con_anuncios": 248,
-  "anuncios": 9200,
+  "dias_con_anuncios": 247,
+  "anuncios": 9148,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06",
    "2026-04-16",
    "2026-06-23",
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ],
   "no_leidos": [
    "2026-12-10",
@@ -31,7 +32,8 @@
    "2026-12-19",
    "2026-12-20",
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ]
  },
  "BOP Castellón": {
@@ -42,7 +44,7 @@
  },
  "BOP Valencia": {
   "dias_con_anuncios": 252,
-  "anuncios": 15489,
+  "anuncios": 15478,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -53,7 +55,7 @@
  },
  "DOGV": {
   "dias_con_anuncios": 254,
-  "anuncios": 12281,
+  "anuncios": 12265,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -62,7 +64,7 @@
  },
  "Webs municipales": {
   "webs_que_responden": 81,
-  "anuncios_de_policia_vistos": 632,
+  "anuncios_de_policia_vistos": 635,
   "no_leidos": [
    "web Alaquàs: <urlopen error timed out>",
    "web Alcàsser: <urlopen error timed out>",
