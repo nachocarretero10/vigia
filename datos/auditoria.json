@@ -4,7 +4,18 @@
   "anuncios": 69997,
   "laborables_sin_anuncios": [],
   "no_leidos": [
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25"
   ]
  },
  "BOP Alicante": {
@@ -67,7 +78,7 @@
  },
  "Webs municipales": {
   "webs_que_responden": 81,
-  "anuncios_de_policia_vistos": 635,
+  "anuncios_de_policia_vistos": 609,
   "no_leidos": [
    "web Alaquàs: <urlopen error timed out>",
    "web Alcàsser: <urlopen error timed out>",
@@ -92,6 +103,7 @@
    "web Guardamar del Segura: <urlopen error timed out>",
    "web Massamagrell: <urlopen error timed out>",
    "web Montesinos (Los): <urlopen error timed out>",
+   "web Mutxamel: <urlopen error timed out>",
    "web Nules: <urlopen error timed out>",
    "web Oliva: <urlopen error timed out>",
    "web Orihuela: <urlopen error timed out>",
