@@ -1,7 +1,7 @@
 {
  "BOE": {
   "dias_con_anuncios": 313,
-  "anuncios": 69930,
+  "anuncios": 70014,
   "laborables_sin_anuncios": [],
   "no_leidos": [
    "2026-12-10",
@@ -19,7 +19,8 @@
    "2026-12-21",
    "2026-12-22",
    "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-28"
   ],
   "no_leidos": [
    "2026-12-10",
@@ -39,18 +40,19 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ]
  },
  "BOP Castellón": {
-  "dias_con_anuncios": 158,
-  "anuncios": 5673,
+  "dias_con_anuncios": 157,
+  "anuncios": 5609,
   "laborables_sin_anuncios": [],
   "no_leidos": []
  },
  "BOP Valencia": {
-  "dias_con_anuncios": 250,
-  "anuncios": 15347,
+  "dias_con_anuncios": 251,
+  "anuncios": 15414,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -60,8 +62,8 @@
   ]
  },
  "DOGV": {
-  "dias_con_anuncios": 252,
-  "anuncios": 12163,
+  "dias_con_anuncios": 253,
+  "anuncios": 12222,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -70,7 +72,7 @@
  },
  "Webs municipales": {
   "webs_que_responden": 81,
-  "anuncios_de_policia_vistos": 635,
+  "anuncios_de_policia_vistos": 607,
   "no_leidos": [
    "web Alaquàs: <urlopen error timed out>",
    "web Alcàsser: <urlopen error timed out>",
@@ -95,6 +97,7 @@
    "web Guardamar del Segura: <urlopen error timed out>",
    "web Massamagrell: <urlopen error timed out>",
    "web Montesinos (Los): <urlopen error timed out>",
+   "web Mutxamel: <urlopen error timed out>",
    "web Nules: <urlopen error timed out>",
    "web Oliva: <urlopen error timed out>",
    "web Orihuela: <urlopen error timed out>",
