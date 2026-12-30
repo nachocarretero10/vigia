@@ -57,7 +57,7 @@
  },
  "Webs municipales": {
   "webs_que_responden": 81,
-  "anuncios_de_policia_vistos": 607,
+  "anuncios_de_policia_vistos": 633,
   "no_leidos": [
    "web Alaquàs: <urlopen error timed out>",
    "web Alcàsser: <urlopen error timed out>",
@@ -82,7 +82,6 @@
    "web Guardamar del Segura: <urlopen error timed out>",
    "web Massamagrell: <urlopen error timed out>",
    "web Montesinos (Los): <urlopen error timed out>",
-   "web Mutxamel: <urlopen error timed out>",
    "web Nules: <urlopen error timed out>",
    "web Oliva: <urlopen error timed out>",
    "web Orihuela: <urlopen error timed out>",
