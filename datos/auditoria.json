@@ -1,7 +1,7 @@
 {
  "BOE": {
   "dias_con_anuncios": 314,
-  "anuncios": 70233,
+  "anuncios": 70016,
   "laborables_sin_anuncios": [],
   "no_leidos": [
    "2026-12-10",
@@ -10,7 +10,7 @@
  },
  "BOP Alicante": {
   "dias_con_anuncios": 250,
-  "anuncios": 9248,
+  "anuncios": 9259,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06",
@@ -37,7 +37,7 @@
  },
  "BOP Valencia": {
   "dias_con_anuncios": 252,
-  "anuncios": 15480,
+  "anuncios": 15537,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -48,7 +48,7 @@
  },
  "DOGV": {
   "dias_con_anuncios": 254,
-  "anuncios": 12299,
+  "anuncios": 12284,
   "laborables_sin_anuncios": [
    "2026-04-03",
    "2026-04-06"
@@ -57,7 +57,7 @@
  },
  "Webs municipales": {
   "webs_que_responden": 81,
-  "anuncios_de_policia_vistos": 631,
+  "anuncios_de_policia_vistos": 607,
   "no_leidos": [
    "web Alaquàs: <urlopen error timed out>",
    "web Alcàsser: <urlopen error timed out>",
@@ -82,6 +82,7 @@
    "web Guardamar del Segura: <urlopen error timed out>",
    "web Massamagrell: <urlopen error timed out>",
    "web Montesinos (Los): <urlopen error timed out>",
+   "web Mutxamel: <urlopen error timed out>",
    "web Nules: <urlopen error timed out>",
    "web Oliva: <urlopen error timed out>",
    "web Orihuela: <urlopen error timed out>",
