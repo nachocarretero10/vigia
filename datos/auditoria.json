@@ -1,7 +1,7 @@
 {
  "BOE": {
   "dias_con_anuncios": 314,
-  "anuncios": 69977,
+  "anuncios": 69946,
   "laborables_sin_anuncios": [],
   "no_leidos": [
    "2026-12-10",
@@ -32,7 +32,7 @@
  },
  "BOP Castellón": {
   "dias_con_anuncios": 158,
-  "anuncios": 5666,
+  "anuncios": 5668,
   "laborables_sin_anuncios": [],
   "no_leidos": []
  },
@@ -61,7 +61,6 @@
   "anuncios_de_policia_vistos": 624,
   "no_leidos": [
    "web Alaquàs: <urlopen error timed out>",
-   "web Alcoi/Alcoy: The read operation timed out",
    "web Alcàsser: <urlopen error timed out>",
    "web Alfafar: <urlopen error timed out>",
    "web Algemesí: <urlopen error timed out>",
